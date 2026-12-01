@@ -21,3 +21,19 @@ put `gof.exe` on your `PATH`.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Publishing a new version
+
+The Windows assets are repacked from an upstream release so that the archive
+contains gof.exe:
+
+`powershell
+pwsh scripts/publish-winget-release.ps1 -Version X.Y.Z
+`
+
+The script prints the SHA256 of each archive. Put the new version, release URLs
+and hashes into winget/X.Y.Z/leafevans.gof.installer.yaml, then submit the
+three manifest files to
+[microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs) under
+manifests/l/leafevans/gof/X.Y.Z/.
+
